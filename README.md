@@ -23,3 +23,12 @@ A hands-on, concept-by-concept journey building an articulated humanoid robot fr
   - How total Degrees of Freedom scale (`14` bodies, `17` joints, `nq = 23`, `nv = 22`, `48.16 kg`), and why an unactuated skeleton collapses under gravity.
 - **Where It Is Useful:**
   - Defining robot morphology and joint limits in humanoids (like Unitree G1, Tesla Optimus, Atlas), preventing mechanical self-damage in hardware, and structuring forward/inverse kinematics chains.
+
+### Module 3: Contacts, Collisions & Ground Reaction Forces
+- **Files:** `modules/03_contacts_and_forces/humanoid_contacts.xml`, `modules/03_contacts_and_forces/run.py`
+- **What You Learned:**
+  - **Collision filtering** (`contype` and `conaffinity` bitmasks): Allowing feet and limbs to collide with the ground while preventing unwanted self-collisions between adjacent body parts.
+  - **Surface friction & soft contacts**: Tuning `friction` (sliding, torsional, rolling) and `solref` on rubber foot pads, and testing on a 5° sloped pad.
+  - **Ground Reaction Forces (GRFs)**: Reading `data.ncon`, `data.contact`, and `mujoco.mj_contactForce()` to measure normal force ($F_n$) and tangential friction ($F_t$), plus visualizing contact points and force arrows in the 3D viewer.
+- **Where It Is Useful:**
+  - Preventing foot slip in bipedal walking, detecting heel-strike / toe-off gait phases, tuning sim-to-real ground contact physics, and computing Center of Pressure (CoP) / Zero Moment Point (ZMP) for balance.
