@@ -1,0 +1,19 @@
+<mujoco model="module1_rigid_body">
+  <option gravity="0 0 -9.81" timestep="0.002"/>
+
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="5 5 0.1" rgba="0.85 0.88 0.92 1"/>
+
+    <!--
+      A rigid body starts at Z = 1.2 m above the floor.
+      <freejoint/> gives it 6 Degrees of Freedom (3D position + 3D orientation).
+      Without <freejoint/>, a body is fixed ("welded") to its parent (worldbody).
+    -->
+    <body name="torso" pos="0 0 1.2">
+      <freejoint name="root"/>
+      <geom name="torso_box" type="box" size="0.12 0.15 0.22" density="1000" rgba="0.2 0.5 0.8 1"/>
+      <geom name="head_sphere" type="sphere" pos="0 0 0.30" size="0.09" density="1000" rgba="0.9 0.7 0.5 1"/>
+    </body>
+  </worldbody>
+</mujoco>
