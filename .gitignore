@@ -1,0 +1,12 @@
+# Python virtual environment & caches
+venv/
+__pycache__/
+*.py[cod]
+
+# Cloned external repositories
+mujoco_menagerie/
+
+# MuJoCo runtime dumps & temporary screenshots
+*.mjb
+MJDATA.TXT
+screenshot.png
